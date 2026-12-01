@@ -160,11 +160,11 @@ async function initGenAI() {
     env = (await import('./.env.json', { with: { type: 'json' } })).default;
   } catch {}
   if (env?.apiKey) localStorage.apiKey ??= env.apiKey;
-  if (localStorage.model === 'gemini-2.5-flash') {
-    localStorage.model = 'gemini-3-flash-preview';
+  if (['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-3.5-flash'].includes(localStorage.model)) {
+    localStorage.model = 'gemini-3.6-flash';
   }
-  if (localStorage.model === 'gemini-3.1-flash-lite-preview') {
-    localStorage.model = 'gemini-3.1-flash-lite';
+  if (['gemini-3.1-flash-lite-preview', 'gemini-3.1-flash-lite'].includes(localStorage.model)) {
+    localStorage.model = 'gemini-3.5-flash-lite';
   }
   localStorage.model ??= env?.model || 'gemini-3.6-flash';
   genAI = localStorage.apiKey ? new GoogleGenAI({ apiKey: localStorage.apiKey }) : undefined;
