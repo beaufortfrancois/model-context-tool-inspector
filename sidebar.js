@@ -166,7 +166,7 @@ async function initGenAI() {
   if (['gemini-3.1-flash-lite-preview', 'gemini-3.1-flash-lite'].includes(localStorage.model)) {
     localStorage.model = 'gemini-3.5-flash-lite';
   }
-  localStorage.model ??= env?.model || 'gemini-3.6-flash';
+  localStorage.model ??= env?.model || 'gemini-4-hydrogen';
   genAI = localStorage.apiKey ? new GoogleGenAI({ apiKey: localStorage.apiKey }) : undefined;
   promptBtn.disabled = !localStorage.apiKey;
   resetBtn.disabled = !localStorage.apiKey;

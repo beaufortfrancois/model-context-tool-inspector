@@ -25,7 +25,7 @@ The Extension processes data locally within your browser to provide its develope
 - **Tool Execution Data:** When you manually execute a tool or trigger tool execution via the AI assistant, the input parameters and execution results are passed directly between the extension and the web page/frame.
 - **Local Storage (`localStorage`):** The following configuration settings are stored locally on your machine within the browser's extension storage:
   - **Gemini API Key:** If you provide a Google Gemini API key to enable AI features, it is stored locally in `localStorage.apiKey`. It is never transmitted anywhere other than directly to Google's Gemini API endpoints.
-  - **Selected Model:** Your chosen Gemini model (e.g., `gemini-3.6-flash`) is saved in `localStorage.model`.
+  - **Selected Model:** Your chosen Gemini model (e.g., `gemini-4-hydrogen`) is saved in `localStorage.model`.
   - **Prompt Suggestion Preference:** Your preference for automatic prompt generation is saved in `localStorage.suggestUserPrompt`.
 - **Clipboard Access:** The extension will only write data (such as tool definitions in JSON/ScriptToolConfig format or session debug traces) to your clipboard when you explicitly click the corresponding "Copy" buttons. The extension never reads from your clipboard.
 
