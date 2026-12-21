@@ -443,7 +443,8 @@ function getConfig() {
       name: `_${frameId}_${name}`,
       description,
       parametersJsonSchema,
-      responseJsonSchema,
+      // Gemini rejects `null`, so omit it when the tool has no outputSchema.
+      ...(responseJsonSchema != null && { responseJsonSchema }),
     }),
   );
   return { systemInstruction, tools: [{ functionDeclarations }] };
